@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Vibrant animated background ===== */
+.bg-animated {
+  background: radial-gradient(1200px circle at 10% 10%, #ffedd5 0%, transparent 35%),
+              radial-gradient(1000px circle at 90% 20%, #e9d5ff 0%, transparent 40%),
+              radial-gradient(900px circle at 50% 90%, #d1fae5 0%, transparent 45%),
+              linear-gradient(120deg, #fff7ed, #eef2ff 60%, #e0f2fe);
+  background-attachment: fixed;
+  animation: gradientDrift 14s ease-in-out infinite;
+}
+@keyframes gradientDrift {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50% }
+  50% { background-position: 10% 5%, 90% 10%, 46% 96%, 100% 50% }
+  100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 50% }
+}
+
+/* Waymo-like shine sweep for highlight cards */
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after {
+  content:""; position:absolute; inset:-150% -50%;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);
+  transform:rotate(8deg); animation:sweep 6s linear infinite; pointer-events:none;
+}
+@keyframes sweep { 0%{translate:-30% 0} 100%{translate:120% 0} }
+
+/* Glow + hover pop */
+.glow { box-shadow:0 10px 25px rgba(0,0,0,.06),0 0 38px rgba(253,186,116,.35) }
+.glow-sky { box-shadow:0 10px 25px rgba(0,0,0,.06),0 0 30px rgba(56,189,248,.35) }
+.glow-violet { box-shadow:0 10px 25px rgba(0,0,0,.06),0 0 30px rgba(167,139,250,.35) }
+.glow-rose { box-shadow:0 10px 25px rgba(0,0,0,.06),0 0 30px rgba(244,63,94,.35) }
+
+.pop { transition: transform .25s ease, box-shadow .25s ease }
+.pop:hover { transform: translateY(-2px) scale(1.03) }
+
+.card-glass {
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.35);
+}
